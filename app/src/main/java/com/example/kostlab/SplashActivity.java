@@ -25,7 +25,7 @@ public class SplashActivity extends BaseActivity {
         if (u == null) { openLogin(); return; }
         FirebaseFirestore.getInstance().collection("users").document(u.getUid()).get().addOnSuccessListener(d -> {
             Intent i = new Intent(this, DashboardActivity.class);
-            i.putExtra("role", d.getString("role")); i.putExtra("name", d.getString("name"));
+            i.putExtra("role", d.getString("role")); i.putExtra("name", d.getString("name")); i.putExtra("open_notif", getIntent().getBooleanExtra("open_notif", false));
             startActivity(i); finish();
         }).addOnFailureListener(x -> openLogin());
     }

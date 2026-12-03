@@ -1,10 +1,13 @@
 package com.example.kostlab;
+import android.Manifest;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
 import androidx.core.content.ContextCompat;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.*;
 import java.text.SimpleDateFormat;
@@ -31,11 +34,12 @@ public class DashboardActivity extends BaseActivity {
         ((TextView) findViewById(R.id.tvRole)).setText(admin ? "Administrator" : "Resident");
         ((TextView) findViewById(R.id.tvDate)).setText(new SimpleDateFormat("EEE, d MMM yyyy", Locale.ENGLISH).format(new Date()));
         findViewById(R.id.btnLogout).setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
-            .setTitle("Log out?").setMessage("You will need to sign in again.")
-            .setPositiveButton("Log out", (dd, w) -> {
-                FirebaseAuth.getInstance().signOut();
-                startActivity(new Intent(this, LoginActivity.class)); finish();
-            }).setNegativeButton("Cancel", null).show());
+                .setTitle("Log out?").setMessage("You will need to sign in again.")
+                .setPositiveButton("Log out", (dd, w) -> {
+                    NotifWatcher.stop(); NotifWorker.cancel(this); NotificationHelper.clear(this);
+                    FirebaseAuth.getInstance().signOut();
+                    startActivity(new Intent(this, LoginActivity.class)); finish();
+                }).setNegativeButton("Cancel", null).show());
 
         Intent rooms = new Intent(this, RoomActivity.class).putExtra("role", role);
         Intent bills = new Intent(this, admin ? PaymentAdminActivity.class : MyPaymentActivity.class);
@@ -87,7 +91,7 @@ public class DashboardActivity extends BaseActivity {
             addTile("Profile", "Edit your details", R.drawable.ic_person, R.color.gray_bg, R.color.gray_fg, profile);
 
             TextView tBalance = findViewById(R.id.tvBalance), tBalanceSub = findViewById(R.id.tvBalanceSub), tRoom = findViewById(R.id.tvMyRoom),
-                     tRep = findViewById(R.id.tvMyReports), tAnnTitle = findViewById(R.id.tvAnnTitle), tAnnBody = findViewById(R.id.tvAnnBody);
+                    tRep = findViewById(R.id.tvMyReports), tAnnTitle = findViewById(R.id.tvAnnTitle), tAnnBody = findViewById(R.id.tvAnnBody);
             db.collection("users").document(uid).get().addOnSuccessListener(d -> tRoom.setText("Room " + Ui.nz(d.getString("roomNo"))));
             regs.add(db.collection("payments").whereEqualTo("userId", uid).addSnapshotListener((s, e) -> {
                 if (s == null) return; long owed = 0; int open = 0;
@@ -116,6 +120,30 @@ public class DashboardActivity extends BaseActivity {
             regs.add(db.collection("notifications").whereEqualTo("userId", uid).whereEqualTo("read", false).addSnapshotListener((s, e) -> { if (s != null) badge(tNotif, s.size()); }));
         }
         finishGrid();
+
+        // ---- notifikasi HP ----
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !NotificationHelper.canPost(this))
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100);
+        NotifWatcher.start(this, uid);
+        NotifWorker.schedule(this);
+        // ---- banner di dalam aplikasi (alternatif kalau notifikasi sistem tidak terlihat) ----
+        boolean[] first = {true};
+        regs.add(db.collection("notifications").whereEqualTo("userId", uid).whereEqualTo("read", false).addSnapshotListener((s, e) -> {
+            if (s == null) return;
+            View root = findViewById(android.R.id.content);
+            if (first[0]) {
+                if (s.getMetadata().isFromCache()) return;
+                first[0] = false;
+                if (s.size() > 0) showBanner(root, s.size() + " notifikasi belum dibaca");
+                return;
+            }
+            for (DocumentChange ch : s.getDocumentChanges()) {
+                if (ch.getType() != DocumentChange.Type.ADDED) continue;
+                DocumentSnapshot d = ch.getDocument();
+                showBanner(root, Ui.nz(d.getString("title")) + ": " + Ui.nz(d.getString("message")));
+            }
+        }));
+        if (getIntent().getBooleanExtra("open_notif", false)) startActivity(new Intent(this, NotificationActivity.class));
     }
 
     // ---- helpers ----
@@ -159,6 +187,10 @@ public class DashboardActivity extends BaseActivity {
     void badge(View tile, int n) {
         TextView t = tile.findViewById(R.id.tileBadge);
         t.setVisibility(n > 0 ? View.VISIBLE : View.GONE); t.setText(n + " new");
+    }
+
+    void showBanner(View root, String text) {
+        Snackbar.make(root, text, 8000).setAction("Lihat", v -> startActivity(new Intent(this, NotificationActivity.class))).show();
     }
 
     @Override protected void onDestroy() {
