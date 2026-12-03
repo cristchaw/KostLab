@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏠 KostMate
+# 🏠 KostLab
 
 **A digital boarding-house management app for owners and residents.**
 Rooms, monthly bills, payment proof, maintenance reports, announcements, and notifications, all in one Android app.
@@ -18,7 +18,7 @@ Rooms, monthly bills, payment proof, maintenance reports, announcements, and not
 
 Many boarding-house (*kost*) owners still manage rooms, payments, and complaints manually through chat apps and notebooks. This causes lost payment records, slow repair handling, and announcements that residents never see.
 
-**KostMate** solves this with one app and two roles:
+**KostLab** solves this with one app and two roles:
 
 - **Admin (owner):** manages rooms and bill categories, creates bills, verifies payment proof, handles repair reports, service requests, and due-date extensions, and posts announcements.
 - **Resident:** registers with a room number, pays bills by uploading proof, requests extensions or services, reports damage, and receives notifications.
@@ -127,10 +127,10 @@ Admin accounts are created manually for safety:
 
 | Name | Student ID | Contribution |
 |---|---|---|
-| _Crishabel Wijaya_ | _001202500081_ | _e.g. Payment Management_ |
-| _Franssisco Subianto Simbolon_ | _001202500234_ | _e.g. UI/UX & Authentication_ |
-| _Farradhiba Nayyara Ridwan_ | _001202500029_ | _e.g. Room Management_ |
-| _Azka Al Afkar_ | _001202500157_ | _e.g. Maintenance * Announcement_ |
+| _Crishabel Wijaya_ | _001202500081_ | _Payment Management_ |
+| _Franssisco Subianto Simbolon_ | _001202500234_ | _UI/UX & Authentication_ |
+| _Farradhiba Nayyara Ridwan_ | _001202500029_ | _Room Management_ |
+| _Azka Al Afkar_ | _001202500157_ | _Maintenance * Announcement_ |
 
 ## 📄 License
 This project was built for educational purposes.
