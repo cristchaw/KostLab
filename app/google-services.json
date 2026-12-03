@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "815132891813",
+    "project_id": "kostmate-ff61c",
+    "storage_bucket": "kostmate-ff61c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:815132891813:android:dcb928735397d672240b4c",
+        "android_client_info": {
+          "package_name": "com.example.kostlab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzEuGH5aNxJQyuA6lcJGQkvQsBAbziW6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

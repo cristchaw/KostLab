@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+<include layout="@layout/view_toolbar"/>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<com.google.android.material.card.MaterialCardView android:id="@+id/formCard" android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:id="@+id/formHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Report an issue" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+<ImageView android:id="@+id/formArrow" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_expand_more" android:contentDescription="Expand form"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/formBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="16dp">
+<TextView style="@style/Text.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Category" android:layout_marginTop="0dp"/>
+<Spinner android:id="@+id/spCategory" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="4dp" android:background="@drawable/bg_spinner" android:paddingStart="12dp" android:paddingEnd="40dp"/>
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Location (optional)" android:layout_marginTop="12dp" app:helperTextEnabled="true" app:helperText="Your room number is added automatically">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/etLocation" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Describe the problem" android:layout_marginTop="12dp">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/etDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine|textCapSentences" android:minLines="3" android:gravity="top|start"/>
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnSend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Send report" android:layout_marginTop="16dp"/>
+</LinearLayout>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DAMAGE REPORTS" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"/>
+<LinearLayout android:id="@+id/lvReports" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout>
+</ScrollView>
+</LinearLayout>

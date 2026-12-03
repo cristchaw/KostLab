@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:label="KostLab" android:theme="@style/Theme.KostLab">
+        <activity android:name=".LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".RegisterActivity" android:label="Create Account"/>
+        <activity android:name=".DashboardActivity"/>
+        <activity android:name=".RoomActivity" android:label="Rooms"/>
+        <activity android:name=".MaintenanceActivity" android:label="Damage Reports"/>
+        <activity android:name=".PaymentAdminActivity" android:label="Manage Bills"/>
+        <activity android:name=".MyPaymentActivity" android:label="Bills &amp; History"/>
+        <activity android:name=".CategoryActivity" android:label="Bill Categories"/>
+        <activity android:name=".AnnouncementActivity" android:label="Announcements"/>
+        <activity android:name=".ProfileActivity" android:label="Profile"/>
+        <activity android:name=".ServiceRequestActivity" android:label="Service Requests"/>
+        <activity android:name=".NotificationActivity" android:label="Notifications"/>
+        <activity android:name=".TenantActivity" android:label="Residents"/>
+    </application>
+</manifest>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+<include layout="@layout/view_toolbar"/>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="8dp" android:paddingBottom="8dp">
+<TextView android:id="@+id/tvAvatar" android:layout_width="72dp" android:layout_height="72dp" android:background="@drawable/bg_logo" android:gravity="center" android:textColor="@color/white" android:textSize="30sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvPEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/text_secondary" android:textSize="14sp"/>
+<TextView android:id="@+id/tvPRole" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_badge_soft" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:textColor="@color/brand_primary_dark" android:textSize="12sp" android:textStyle="bold"/>
+</LinearLayout>
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Full name" android:layout_marginTop="0dp">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/etPName" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPersonName|textCapWords"/>
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Phone number" android:layout_marginTop="12dp">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/etPPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="phone"/>
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Room number" android:layout_marginTop="12dp">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/etPRoom" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnPSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save changes" android:layout_marginTop="16dp"/>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
+</ScrollView>
+</LinearLayout>

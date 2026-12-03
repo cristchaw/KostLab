@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg">
+<include layout="@layout/view_toolbar"/>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<com.google.android.material.card.MaterialCardView android:id="@+id/formCard" android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:id="@+id/formHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Add a category" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+<ImageView android:id="@+id/formArrow" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_expand_more" android:contentDescription="Expand form"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/formBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="16dp">
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Category name (e.g. Laundry)" android:layout_marginTop="0dp">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/etCat" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnAddCat" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Add category" android:layout_marginTop="16dp"/>
+</LinearLayout>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<TextView style="@style/Text.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap a category to delete it." android:textSize="13sp" android:layout_marginTop="12dp"/>
+<TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CATEGORIES" android:layout_marginTop="16dp" android:layout_marginBottom="8dp"/>
+<LinearLayout android:id="@+id/lvCat" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout>
+</ScrollView>
+</LinearLayout>
