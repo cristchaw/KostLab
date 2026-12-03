@@ -37,6 +37,7 @@ public class MyPaymentActivity extends BaseActivity {
         TextInputLayout d = Ui.field(this, "New due date (e.g. Dec 20, 2026)", InputType.TYPE_CLASS_TEXT, null);
         TextInputLayout r = Ui.field(this, "Reason", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, null);
         Ui.add(l, d); Ui.add(l, r);
+        Ui.dateField(this, d.getEditText(), false);
         new MaterialAlertDialogBuilder(this).setTitle("Request an extension").setView(l).setPositiveButton("Send", (dd, w) -> {
             if (Ui.text(d).isEmpty()) { Toast.makeText(this, "Enter the new due date", Toast.LENGTH_SHORT).show(); return; }
             Map<String, Object> u = new HashMap<>();
@@ -48,6 +49,7 @@ public class MyPaymentActivity extends BaseActivity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); setContentView(R.layout.activity_my_payment);
         RowList list = new RowList(findViewById(R.id.lvPayments), "You have no bills yet.");
+        ListFilter filter = new ListFilter(list, findViewById(R.id.filterBar), "You have no bills yet.", "All", "Unpaid", "Pending Verification", "Paid", "Rejected");
         TextView outstanding = findViewById(R.id.tvOutstanding), outSub = findViewById(R.id.tvOutstandingSub);
         FirebaseFirestore.getInstance().collection("payments").whereEqualTo("userId", FirebaseAuth.getInstance().getUid())
             .addSnapshotListener((s, e) -> {
@@ -65,7 +67,7 @@ public class MyPaymentActivity extends BaseActivity {
                 }
                 outstanding.setText(Ui.rp(owed));
                 outSub.setText(open == 0 ? "You are all paid up" : open + " unpaid bill(s)");
-                list.show(out);
+                filter.set(out);
             });
         list.onClick(pos -> {
             DocumentSnapshot p = pays.get(pos); String st = p.getString("status");

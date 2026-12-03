@@ -21,6 +21,8 @@
     <color name="red_fg">#B3261E</color>
     <color name="blue_bg">#E3EDFB</color>
     <color name="blue_fg">#1A56B0</color>
+    <color name="purple_bg">#F0E6FA</color>
+    <color name="purple_fg">#6A1B9A</color>
     <color name="gray_bg">#ECEFF3</color>
     <color name="gray_fg">#4A5565</color>
 

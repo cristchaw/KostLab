@@ -12,6 +12,7 @@
 </com.google.android.material.card.MaterialCardView>
 <TextView style="@style/Text.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap an unpaid or rejected bill to pay it or request an extension." android:textSize="13sp" android:layout_marginTop="12dp"/>
 <TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="BILLS AND HISTORY" android:layout_marginTop="16dp" android:layout_marginBottom="8dp"/>
+<include android:id="@+id/filterBar" layout="@layout/view_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"/>
 <LinearLayout android:id="@+id/lvPayments" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
 </LinearLayout>
 </ScrollView>

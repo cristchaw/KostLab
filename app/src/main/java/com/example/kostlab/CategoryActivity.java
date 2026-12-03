@@ -27,7 +27,10 @@ public class CategoryActivity extends BaseActivity {
         rows.onClick(pos -> {
             DocumentSnapshot c = cats.get(pos);
             new MaterialAlertDialogBuilder(this).setTitle("Delete category?").setMessage(c.getString("name"))
-                .setPositiveButton("Delete", (dd, w) -> c.getReference().delete()).setNegativeButton("Cancel", null).show();
+                .setPositiveButton("Delete", (dd, w) -> {
+                    Map<String, Object> backup = c.getData();
+                    c.getReference().delete().addOnSuccessListener(x -> Ui.undo(this, "Category deleted", () -> { if (backup != null) c.getReference().set(backup); }));
+                }).setNegativeButton("Cancel", null).show();
         });
     }
 }

@@ -32,6 +32,7 @@
 </com.google.android.material.card.MaterialCardView>
 <TextView style="@style/Text.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tap a bill to verify a payment or answer an extension request." android:textSize="13sp" android:layout_marginTop="12dp"/>
 <TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ALL BILLS" android:layout_marginTop="16dp" android:layout_marginBottom="8dp"/>
+<include android:id="@+id/filterBar" layout="@layout/view_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"/>
 <LinearLayout android:id="@+id/lvPayments" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
 </LinearLayout>
 </ScrollView>

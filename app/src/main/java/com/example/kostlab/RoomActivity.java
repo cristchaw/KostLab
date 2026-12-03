@@ -20,6 +20,7 @@ public class RoomActivity extends BaseActivity {
         EditText num = findViewById(R.id.etNumber), price = findViewById(R.id.etPrice);
         Spinner st = findViewById(R.id.spStatus);
         RowList list = new RowList(findViewById(R.id.lvRooms), "No rooms yet. Add the first one above.");
+        ListFilter filter = new ListFilter(list, findViewById(R.id.filterBar), "No rooms yet. Add the first one above.", "All", "Available", "Occupied", "Maintenance");
         st.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, STATUS));
         if (admin) Ui.formToggle(this); else findViewById(R.id.formCard).setVisibility(View.GONE);
         db = FirebaseFirestore.getInstance();
@@ -32,9 +33,9 @@ public class RoomActivity extends BaseActivity {
             List<Row> out = new ArrayList<>();
             for (DocumentSnapshot d : rooms) {
                 Long p = d.getLong("price");
-                out.add(new Row("Room " + Ui.nz(d.getString("number"))).sub(Ui.rp(p == null ? 0 : p) + " / month").badge(d.getString("status")));
+                out.add(new Row("Room " + Ui.nz(d.getString("number"))).sub(Ui.rp(p == null ? 0 : p) + " / month").badge(d.getString("status")).lead(Ui.nz(d.getString("number"))));
             }
-            list.show(out);
+            filter.set(out);
         });
         findViewById(R.id.btnAdd).setOnClickListener(v -> {
             String n = num.getText().toString().trim(), p = price.getText().toString().trim();
@@ -81,7 +82,10 @@ public class RoomActivity extends BaseActivity {
         String num = String.valueOf(r.getString("number"));
         new MaterialAlertDialogBuilder(this).setTitle("Delete room " + num + "?").setMessage("This room will be permanently deleted.")
             .setPositiveButton("Delete", (dd, w) -> ifNoTenant(num, "Cannot delete the room",
-                () -> r.getReference().delete().addOnSuccessListener(x -> Toast.makeText(this, "Room deleted", Toast.LENGTH_SHORT).show())))
+                () -> {
+                    Map<String, Object> backup = r.getData();
+                    r.getReference().delete().addOnSuccessListener(x -> Ui.undo(this, "Room " + num + " deleted", () -> { if (backup != null) r.getReference().set(backup); }));
+                }))
             .setNegativeButton("Cancel", null).show();
     }
 

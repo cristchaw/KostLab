@@ -47,7 +47,10 @@ public class AnnouncementActivity extends BaseActivity {
             if (!admin) return;
             DocumentSnapshot d = items.get(pos);
             new MaterialAlertDialogBuilder(this).setTitle("Delete announcement?").setMessage(d.getString("title"))
-                .setPositiveButton("Delete", (dd, w) -> d.getReference().delete()).setNegativeButton("Cancel", null).show();
+                .setPositiveButton("Delete", (dd, w) -> {
+                    Map<String, Object> backup = d.getData();
+                    d.getReference().delete().addOnSuccessListener(x -> Ui.undo(this, "Announcement deleted", () -> { if (backup != null) d.getReference().set(backup); }));
+                }).setNegativeButton("Cancel", null).show();
         });
     }
 }

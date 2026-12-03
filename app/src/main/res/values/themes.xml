@@ -5,6 +5,10 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/brand_primary_container</item>
         <item name="colorOnPrimaryContainer">@color/brand_primary_dark</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/brand_primary_dark</item>
         <item name="colorSurface">@color/white</item>
         <item name="colorOutline">@color/outline_strong</item>
         <item name="android:colorBackground">@color/bg</item>
@@ -12,6 +16,7 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Activity</item>
         <item name="materialCardViewStyle">@style/Widget.KostLab.Card</item>
         <item name="materialButtonStyle">@style/Widget.KostLab.Button</item>
         <item name="textInputStyle">@style/Widget.KostLab.Input</item>

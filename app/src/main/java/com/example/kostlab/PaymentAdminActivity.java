@@ -18,7 +18,9 @@ public class PaymentAdminActivity extends BaseActivity {
         Spinner sp = findViewById(R.id.spTenant), sc = findViewById(R.id.spCategory);
         EditText desc = findViewById(R.id.etMonth), amount = findViewById(R.id.etAmount), paid = findViewById(R.id.etPaid), due = findViewById(R.id.etDue);
         RowList list = new RowList(findViewById(R.id.lvPayments), "No bills yet.");
+        ListFilter filter = new ListFilter(list, findViewById(R.id.filterBar), "No bills yet.", "All", "Unpaid", "Pending Verification", "Paid", "Rejected");
         Ui.formToggle(this);
+        Ui.dateField(this, due, false);
         ArrayAdapter<String> spAd = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, names);
         ArrayAdapter<String> scAd = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, catNames);
         sp.setAdapter(spAd); sc.setAdapter(scAd);
@@ -44,9 +46,9 @@ public class PaymentAdminActivity extends BaseActivity {
                     .sub("Room " + Ui.nz(x.getString("roomNo")) + " \u00B7 " + Ui.clean(x.getString("userName")))
                     .body("Billed " + Ui.rp(am) + "  \u00B7  Paid " + Ui.rp(pd) + "  \u00B7  Balance " + Ui.rp(am - pd))
                     .meta("Due " + Ui.nz(x.getString("dueDate")) + (ext ? "  \u00B7  Extension requested" : ""))
-                    .badge(x.getString("status")));
+                    .badge(x.getString("status")).lead(Ui.nz(x.getString("roomNo"))));
             }
-            list.show(out);
+            filter.set(out);
         });
         findViewById(R.id.btnCreate).setOnClickListener(v -> {
             String m = desc.getText().toString().trim(), a = amount.getText().toString().trim(), pd = paid.getText().toString().trim(), d = due.getText().toString().trim();

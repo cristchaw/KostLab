@@ -1,66 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_header" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="20dp" android:paddingBottom="28dp">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg" android:clipChildren="false">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:clipChildren="false">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_header" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="20dp" android:paddingBottom="56dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="KostLab" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvAvatar" android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/bg_avatar_light" android:gravity="center" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+<TextView android:id="@+id/tvGreeting" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#CCFFFFFF" android:textSize="13sp"/>
+<TextView android:id="@+id/tvWelcome" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>
 <TextView android:id="@+id/btnLogout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" android:text="Log out" android:textColor="@color/white" android:textSize="14sp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
 </LinearLayout>
-<TextView android:id="@+id/tvWelcome" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:textColor="@color/white" android:textSize="24sp" android:textStyle="bold"/>
-<TextView android:id="@+id/tvRole" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_chip_light" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:textColor="@color/white" android:textSize="12sp" android:textStyle="bold"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp">
+<TextView android:id="@+id/tvRole" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip_light" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:textColor="@color/white" android:textSize="12sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/bg_chip_light" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:textColor="@color/white" android:textSize="12sp"/>
 </LinearLayout>
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<LinearLayout android:id="@+id/statsBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
-<TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="OVERVIEW" android:layout_marginTop="0dp" android:layout_marginBottom="8dp"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-36dp" android:orientation="vertical" android:padding="16dp" android:clipChildren="false">
+<LinearLayout android:id="@+id/adminBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="0dp">
-<com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<TextView android:id="@+id/tvOccupied" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/stat_green"/>
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Occupied rooms" android:textSize="13sp" android:textColor="@color/text_secondary"/>
-</LinearLayout>
-</com.google.android.material.card.MaterialCardView>
-<com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<TextView android:id="@+id/tvVacant" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/stat_blue"/>
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Vacant rooms" android:textSize="13sp" android:textColor="@color/text_secondary"/>
-</LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+<include android:id="@+id/statOccupied" layout="@layout/item_stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp"/>
+<include android:id="@+id/statVacant" layout="@layout/item_stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp"/>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
-<com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<TextView android:id="@+id/tvUnpaid" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/stat_red"/>
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Unpaid bills" android:textSize="13sp" android:textColor="@color/text_secondary"/>
-</LinearLayout>
-</com.google.android.material.card.MaterialCardView>
-<com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<TextView android:id="@+id/tvDamage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/stat_orange"/>
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open damage reports" android:textSize="13sp" android:textColor="@color/text_secondary"/>
-</LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+<include android:id="@+id/statUnpaid" layout="@layout/item_stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp"/>
+<include android:id="@+id/statDamage" layout="@layout/item_stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp"/>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
-<com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<TextView android:id="@+id/tvRequest" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/stat_purple"/>
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pending service requests" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+<include android:id="@+id/statRequests" layout="@layout/item_stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp"/>
+<include android:id="@+id/statResidents" layout="@layout/item_stat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:id="@+id/userBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardBalance" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true" app:cardBackgroundColor="@color/brand_primary_dark" app:strokeWidth="0dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Outstanding balance" android:textColor="#B3FFFFFF" android:textSize="13sp"/>
+<TextView android:id="@+id/tvBalance" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Rp 0" android:textColor="@color/white" android:textSize="32sp" android:textStyle="bold"/>
+<TextView android:id="@+id/tvBalanceSub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#B3FFFFFF" android:textSize="13sp"/>
 </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
-<View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" android:layout_marginStart="6dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardRoom" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:clickable="true" android:focusable="true" android:layout_marginEnd="6dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Your room" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+<TextView android:id="@+id/tvMyRoom" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="-" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
 </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardReports" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:clickable="true" android:focusable="true" android:layout_marginStart="6dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open reports" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+<TextView android:id="@+id/tvMyReports" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="-" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
 </LinearLayout>
-<TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MENU" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"/>
-<include android:id="@+id/btnRooms" layout="@layout/item_menu"/>
-<include android:id="@+id/btnTenants" layout="@layout/item_menu"/>
-<include android:id="@+id/btnAnnounce" layout="@layout/item_menu"/>
-<include android:id="@+id/btnService" layout="@layout/item_menu"/>
-<include android:id="@+id/btnPayment" layout="@layout/item_menu"/>
-<include android:id="@+id/btnCategory" layout="@layout/item_menu"/>
-<include android:id="@+id/btnNotif" layout="@layout/item_menu"/>
-<include android:id="@+id/btnReport" layout="@layout/item_menu"/>
-<include android:id="@+id/btnProfile" layout="@layout/item_menu"/>
-
+</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardAnnouncement" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:clickable="true" android:focusable="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Latest announcement" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+<TextView android:id="@+id/tvAnnTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="No announcements yet" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+<TextView android:id="@+id/tvAnnBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:maxLines="2" android:ellipsize="end" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
+<TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="QUICK ACCESS" android:layout_marginTop="24dp" android:layout_marginBottom="8dp"/>
+<LinearLayout android:id="@+id/tileGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
 </LinearLayout>
 </LinearLayout>
 </ScrollView>

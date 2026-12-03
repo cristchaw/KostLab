@@ -17,8 +17,10 @@ public class ServiceRequestActivity extends BaseActivity {
         Spinner sp = findViewById(R.id.spType);
         EditText sched = findViewById(R.id.etSchedule), note = findViewById(R.id.etNote);
         RowList list = new RowList(findViewById(R.id.lvReq), admin ? "No service requests." : "You have not made any requests.");
+        ListFilter filter = new ListFilter(list, findViewById(R.id.filterBar), admin ? "No service requests." : "You have not made any requests.", "All", "Pending", "Approved", "Rejected");
         sp.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, new String[]{"Cleaning Service", "Laundry", "AC Service"}));
         if (admin) findViewById(R.id.formCard).setVisibility(View.GONE); else Ui.formToggle(this);
+        Ui.dateField(this, sched, true);
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         String uid = FirebaseAuth.getInstance().getUid();
         String[] info = {"", ""};
@@ -31,9 +33,9 @@ public class ServiceRequestActivity extends BaseActivity {
             for (DocumentSnapshot d : reqs) {
                 String nt = d.getString("note");
                 out.add(new Row(Ui.nz(d.getString("type"))).sub("Room " + Ui.nz(d.getString("roomNo")) + " \u00B7 " + Ui.clean(d.getString("userName")))
-                    .body("Schedule: " + Ui.nz(d.getString("schedule")) + (nt == null || nt.isEmpty() ? "" : "\n" + nt)).badge(d.getString("status")));
+                    .body("Schedule: " + Ui.nz(d.getString("schedule")) + (nt == null || nt.isEmpty() ? "" : "\n" + nt)).badge(d.getString("status")).lead(Ui.nz(d.getString("roomNo"))));
             }
-            list.show(out);
+            filter.set(out);
         });
         findViewById(R.id.btnSend).setOnClickListener(v -> {
             if (sched.getText().toString().trim().isEmpty()) { Toast.makeText(this, "Enter your preferred schedule", Toast.LENGTH_SHORT).show(); return; }

@@ -16,6 +16,7 @@ public class MaintenanceActivity extends BaseActivity {
         Spinner cat = findViewById(R.id.spCategory);
         EditText loc = findViewById(R.id.etLocation), desc = findViewById(R.id.etDesc);
         RowList list = new RowList(findViewById(R.id.lvReports), admin ? "No damage reports." : "You have not reported any issues.");
+        ListFilter filter = new ListFilter(list, findViewById(R.id.filterBar), admin ? "No damage reports." : "You have not reported any issues.", "All", "Pending", "In Progress", "Completed");
         cat.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, new String[]{"AC", "Lamp", "Faucet", "Wi-Fi", "Door"}));
         if (admin) findViewById(R.id.formCard).setVisibility(View.GONE); else Ui.formToggle(this);
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -31,9 +32,9 @@ public class MaintenanceActivity extends BaseActivity {
             for (DocumentSnapshot d : reports) {
                 String lc = d.getString("location"); Date dt = d.getDate("date");
                 out.add(new Row(Ui.nz(d.getString("category")) + (lc == null || lc.isEmpty() ? "" : " \u00B7 " + lc))
-                    .sub("Room " + Ui.nz(d.getString("roomNo"))).body(d.getString("description")).meta(dt == null ? null : f.format(dt)).badge(d.getString("status")));
+                    .sub("Room " + Ui.nz(d.getString("roomNo"))).body(d.getString("description")).meta(dt == null ? null : f.format(dt)).badge(d.getString("status")).lead(Ui.nz(d.getString("roomNo"))));
             }
-            list.show(out);
+            filter.set(out);
         });
         findViewById(R.id.btnSend).setOnClickListener(v -> {
             if (desc.getText().toString().trim().isEmpty()) { Toast.makeText(this, "Please describe the problem", Toast.LENGTH_SHORT).show(); return; }

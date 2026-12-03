@@ -24,6 +24,7 @@
 </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
 <TextView style="@style/Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SERVICE REQUESTS" android:layout_marginTop="20dp" android:layout_marginBottom="8dp"/>
+<include android:id="@+id/filterBar" layout="@layout/view_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"/>
 <LinearLayout android:id="@+id/lvReq" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
 </LinearLayout>
 </ScrollView>
